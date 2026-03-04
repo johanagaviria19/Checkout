@@ -63,7 +63,7 @@ export default function App() {
   const subtotal = items.reduce((acc, item) => acc + item.price * item.qty, 0);
 
   return (
-    <div className="flex h-screen w-full overflow-hidden" style={{ background: "#e8e8e8" }}>
+    <div className="flex h-screen w-full overflow-hidden" style={{ background: "#EAECEC" }}>
       {/* Left Panel */}
       <div className="flex flex-col flex-1 px-16 py-10" style={{ background: "#eaeaea" }}>
         {/* Header */}
@@ -82,10 +82,11 @@ export default function App() {
               key={item.id}
               className="flex items-center"
               style={{
-                background: "#f0f0f0",
+                background: "#DCDCDC",
                 borderRadius: "8px",
                 padding: "12px 20px 12px 16px",
-                minHeight: "90px",
+                minHeight: "clamp(90px, 12vw, 120px)",
+                position: "relative",
               }}
             >
               {/* Product Image */}
@@ -118,43 +119,44 @@ export default function App() {
                 {item.color}
               </div>
 
-              {/* Qty Controls */}
-              <div className="flex flex-col items-center gap-1 mr-8" style={{ minWidth: "50px", flex: "0 0 50px" }}>
-                <div style={{ fontSize: "14px", color: "#555", marginBottom: "2px" }}>{item.qty}</div>
-                <button
-                  onClick={() => updateQty(item.id, 1)}
-                  style={{
-                    width: "24px",
-                    height: "24px",
-                    borderRadius: "50%",
-                    background: "#b0b0b0",
-                    border: "none",
-                    color: "#fff",
-                    fontSize: "16px",
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    lineHeight: 1,
-                  }}
-                >+</button>
-                <button
-                  onClick={() => updateQty(item.id, -1)}
-                  style={{
-                    width: "24px",
-                    height: "24px",
-                    borderRadius: "50%",
-                    background: "#b0b0b0",
-                    border: "none",
-                    color: "#fff",
-                    fontSize: "18px",
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    lineHeight: 1,
-                  }}
-                >−</button>
+              <div className="flex items-center gap-3 mr-8" style={{ minWidth: "64px", flex: "0 0 64px" }}>
+                <div style={{ fontSize: "14px", color: "#555", minWidth: "24px", textAlign: "center" }}>{item.qty}</div>
+                <div className="flex flex-col items-center" style={{ gap: "clamp(4px, 1.2vh, 12px)" }}>
+                  <button
+                    onClick={() => updateQty(item.id, 1)}
+                    style={{
+                      width: "clamp(22px, 2.8vh, 28px)",
+                      height: "clamp(22px, 2.8vh, 28px)",
+                      borderRadius: "50%",
+                      background: "#b0b0b0",
+                      border: "none",
+                      color: "#fff",
+                      fontSize: "clamp(14px, 2vh, 18px)",
+                      cursor: "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      lineHeight: 1,
+                    }}
+                  >+</button>
+                  <button
+                    onClick={() => updateQty(item.id, -1)}
+                    style={{
+                      width: "clamp(22px, 2.8vh, 28px)",
+                      height: "clamp(22px, 2.8vh, 28px)",
+                      borderRadius: "50%",
+                      background: "#b0b0b0",
+                      border: "none",
+                      color: "#fff",
+                      fontSize: "clamp(16px, 2.1vh, 20px)",
+                      cursor: "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      lineHeight: 1,
+                    }}
+                  >−</button>
+                </div>
               </div>
 
               {/* Price */}
@@ -165,15 +167,23 @@ export default function App() {
               {/* Remove */}
               <button
                 onClick={() => removeItem(item.id)}
+                aria-label="Remove item"
                 style={{
+                  position: "absolute",
+                  right: "-20px",
+                  top: "50%",
+                  transform: "translateY(-50%)",
                   background: "none",
                   border: "none",
-                  cursor: "pointer",
-                  color: "#999",
+                  color: "#777",
                   fontSize: "18px",
-                  padding: "4px 8px",
+                  lineHeight: 1,
+                  cursor: "pointer",
+                  padding: "0 2px",
                 }}
-              >✕</button>
+              >
+                ✕
+              </button>
             </div>
           ))}
         </div>
@@ -236,12 +246,13 @@ export default function App() {
         </button>
 
         {detailsOpen && (
-        <div className="flex flex-col flex-1 px-10 pt-14 pb-6">
-          <h2 style={{ fontSize: "26px", color: "#d4a000", fontWeight: 400, marginBottom: "32px" }}>
+        <div className="flex flex-col flex-1 px-10 pt-14 pb-6 items-center">
+          <div style={{ width: "100%", maxWidth: "360px", margin: "0 auto", textAlign: "left" }}>
+          <h2 style={{ fontSize: "26px", color: "#d4a000", fontWeight: 400, marginBottom: "28px" }}>
             Card Details
           </h2>
 
-          <div style={{ marginBottom: "32px" }}>
+          <div style={{ marginBottom: "24px" }}>
             <div style={{ fontSize: "13px", color: "#bbb", marginBottom: "16px" }}>Select Card Type</div>
             <div className="flex items-center gap-8">
               <button
@@ -288,7 +299,7 @@ export default function App() {
             </div>
           </div>
 
-          <div style={{ marginBottom: "36px" }}>
+          <div style={{ marginBottom: "28px" }}>
             <div style={{ fontSize: "13px", color: "#bbb", marginBottom: "10px" }}>Card Number</div>
             <input
               type="text"
@@ -309,8 +320,8 @@ export default function App() {
             />
           </div>
 
-          <div className="flex items-start gap-10">
-            <div style={{ flex: 1 }}>
+          <div className="flex items-start justify-center gap-10" style={{ marginBottom: "8px" }}>
+            <div>
               <div style={{ fontSize: "13px", color: "#bbb", marginBottom: "10px" }}>Expiry Date</div>
               <div className="flex items-center gap-1">
                 <input
@@ -393,6 +404,7 @@ export default function App() {
               />
             </div>
           </div>
+          </div>
         </div>
         )}
 
@@ -408,6 +420,9 @@ export default function App() {
             cursor: "pointer",
             letterSpacing: "0.05em",
             textAlign: "center",
+            width: "100%",
+            maxWidth: "360px",
+            alignSelf: "center",
           }}
         >
           Checkout
