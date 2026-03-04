@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 120" width="96" height="120">
+  <defs>
+    <mask id="ring-mask" x="0" y="0" width="96" height="120">
+      <rect width="96" height="120" fill="white"/>
+      <ellipse cx="48" cy="60" rx="24" ry="50" fill="black"/>
+    </mask>
+  </defs>
+  <ellipse cx="48" cy="60" rx="40" ry="60" fill="#222" mask="url(#ring-mask)"/>
+  <circle cx="78" cy="104" r="10" fill="#222"/>
+</svg>
